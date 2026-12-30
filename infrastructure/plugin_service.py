@@ -30,7 +30,7 @@ class PluginService(Construct):
             bundling_options = None
         else:
             bundling_options = BundlingOptions(
-                    image=lambda_.Runtime.PYTHON_3_10.bundling_image,
+                    image=lambda_.Runtime.PYTHON_3_14.bundling_image,
                     command=[
                         'bash', '-c',
                         # Install dependencies into the 'python' directory
@@ -48,13 +48,13 @@ class PluginService(Construct):
                 'twilio_layer',
                 bundling=bundling_options,
             ),
-            compatible_runtimes=[lambda_.Runtime.PYTHON_3_10],
+            compatible_runtimes=[lambda_.Runtime.PYTHON_3_14],
             description='This layer supplies the Twilio library',
         )
 
         messenger = lambda_.Function(
             self, "MessageHandler",
-            runtime=lambda_.Runtime.PYTHON_3_10,
+            runtime=lambda_.Runtime.PYTHON_3_14,
             code=lambda_.Code.from_asset(
                 'lambda_functions/',
                 exclude=['subscriber_function/*', 'conftest.py'],
@@ -68,7 +68,7 @@ class PluginService(Construct):
 
         handler = lambda_.Function(
             self, "SubscribeHandler",
-            runtime=lambda_.Runtime.PYTHON_3_10,
+            runtime=lambda_.Runtime.PYTHON_3_14,
             code=lambda_.Code.from_asset(
                 'lambda_functions/',
                 exclude=['message_function/*', 'conftest.py'],

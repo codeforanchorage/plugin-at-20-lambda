@@ -15,3 +15,32 @@ pip install -r requirements-dev.txt
 
 [Bootstrap AWS environment](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html#getting_started_bootstrap)
   
+ This basically amounts to:
+
+ ```
+ cdk bootstrap
+ ```
+
+ Follow the prompts.
+
+ Deploy
+ 
+ ```
+cdk deploy
+```
+
+Clean up
+
+```
+cdk destroy
+```
+
+
+### Testing on Lambda Console:
+This event format, matches what Twilio sends:
+
+```
+{
+  "body": "From=9078548077&Body=STOP"
+}
+```
