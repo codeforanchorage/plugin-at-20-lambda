@@ -1,4 +1,4 @@
-zipcodes = [
+local_zips = [
     # anchorage
     '99501',
     '99502',
@@ -33,9 +33,8 @@ zipcodes = [
     '99674',
     '99676',
     '99683',
-
-    # '99629', // causes a weather service error
+    # '99629', # causes a weather service error
     '99654',
     '99687',
     '99688'
-]
+    ]
